@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% load static %}
+
+
+{% block css %}
+<link href="{% static 'Book/CSS/book_resource.css' %}?v={{ timestamp }}" rel="stylesheet">
+
+
+{% endblock css %}
+
+
+
+{% block content %}
+
+<div class="booking_header">
+    <h1>Reserve Your Spot</h1>
+    <p>Select a time slot to book <strong>{{ resource.title }}</strong>.</p>
+</div>
+
+<div class="booking_page">
+
+<!-- Modal Background -->
+<div id="recurring-modal" class="modal">
+  <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h2>Recurring Booking</h2>
+      <form id="recurring-form" method="post">
+          {% csrf_token %}
+          
+          <!-- Start Time Field -->
+          <div class="time-container">
+            <div class="start-time-container">
+                <label for="id_start_time">Start Time:</label>
+                {{ form.start_time }}
+            </div>
+            <div class="end-time-container">
+                <label for="id_end_time">End Time:</label>
+                {{ form.end_time }}
+            </div>
+        </div>
+          
+          <!-- Weeks and Days Fields in two columns -->
+          <div class="weeks-days-container">
+              <!-- Weeks Column -->
+              <div class="days-container">
+                <label for="days">Days:</label>
+                {{ form.days }}
+            </div>
+
+              <div class="weeks-container">
+                  <label for="weeks">Weeks:</label>
+                  {{ form.weeks }}
+              </div>
+              
+              <!-- Days Column -->
+          </div>
+          
+          <button type="button" id="submit-recurring">Submit Recurring</button>
+      </form>
+  </div>
+</div>
+    <div class="resource_information">
+      <img src="{{ resource.image.url }}" alt="{{ resource.title }}">
+      <h2>Book Resource: {{ resource.title }}</h2>
+      <h3>Resource Description</h3>
+      <p>{{ resource.description }}</p>
+    </div>
+  
+    <div class="calendar_section">
+      <button id="open-recurring-modal">Recurring Booking</button>
+      <form method="POST" id= "single-booking-form">
+        {% csrf_token %}
+        <input type="hidden" name="start_time" id="start_time">
+        <input type="hidden" name="end_time" id="end_time">
+        <div id='calendar'></div>
+        <button type="submit">Confirm Booking</button>
+      </form>
+    </div>
+
+    <div id="meeting-modal" class="meeting-modal">
+      <div class="meeting-modal-content">
+        <span class="meeting-close-btn">&times;</span>
+        <h2>Meeting Details</h2>
+        <form id="meeting-details-form">
+          <label for="meeting-description">Meeting Description:</label>
+          <textarea id="meeting-description" rows="4" placeholder="Enter meeting description..."></textarea>
+    
+          <div class="user-search-wrapper">
+            <label for="user_search">Invite Participants (Usernames):</label>
+            <input type="text" id="user-search" placeholder="Search usernames..." autocomplete="off">
+            <div id="suggestions"></div>
+            <div id="selected-users"></div>
+            <input type="hidden" id="participant-emails" name="participant-emails">
+          </div>
+          <button type="button" id="submit-meeting-details">Confirm Booking</button>
+        </form>
+      </div>
+    </div>
+</div>
+
+
+
+  <div id="loading-overlay">
+    <div class="spinner"></div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block JS %}
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.17/index.global.min.js"></script>
+
+  <script>
+    const GET_BBOKINGS_URL = "{% url 'get_reservations' resource.id %}";
+    const RESOURCE_ID = {{ resource.id }};
+    const RESOURCE_BOOKINGS_URL = "{% url 'book_resource' resource.id %}";
+    const USER_JOB_TITLE = "{{ request.user.userprofile.job_title }}";  // Fixed typo and syntax
+  </script>
+
+  <script src="{% static 'Book/JS/book_resource.js' %}"></script>
+{% endblock JS %}
+

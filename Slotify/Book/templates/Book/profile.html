@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css %}
+<link href="{% static 'Book/CSS/profile.css' %}?v={{ timestamp }}" rel="stylesheet">
+{% endblock css %}
+
+
+{% block content %}
+<div class = "headings">
+<h1 class="dashboard-heading">Welcome back, {{ request.user.username|title }}!</h1>
+<p class="dashboard-sub">Here’s your schedule overview and invited meetings.</p>
+</div>
+
+<div class = "userpage">
+    <!-- Left: Invited Meetings -->
+        <div class="invitations">
+            <h2>Your Invited Meetings : </h2>
+            {% if invited_meetings %}
+            {% for meeting in invited_meetings %}
+            <div class="meeting-card">
+                <h3>{{ meeting.resource.title }}</h3>
+                <p><strong>Host:</strong> {{ meeting.user.username }}</p>
+                <p><strong>When:</strong>
+                {{ meeting.start_time|date:"D, d M Y H:i" }} – 
+                {{ meeting.end_time|time:"H:i" }}
+                </p>
+                {% if meeting.description %}
+                <p>{{ meeting.description }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+            {% else %}
+            <p>You have no meeting invitations.</p>
+            {% endif %}
+        </div>
+
+    <!-- Right: Your Calendar (you said you already have this) -->
+        <div id="user-calendar"></div>
+</div>
+{% endblock %}
+
+
+{% block JS %}
+<script>
+    const USER_BOOKINGS_URL = "{% url 'user-bookings' %}";
+</script>
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.17/index.global.min.js"></script>
+<script src="{% static 'Book/JS/profile.js' %}"></script>
+{% endblock JS %}
+
+

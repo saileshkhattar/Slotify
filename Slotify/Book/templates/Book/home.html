@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css %}
+<link href="{% static 'Book/CSS/home.css' %}?v={{ timestamp }}" rel="stylesheet">
+{% endblock css %}
+
+{% block content %}
+    <form method="get" id="search-form" class="search-form">
+        <input type="text" name="q" id="search-input" placeholder="Search resources...">
+    </form>
+    <div class="card-container">
+        <div id="resource-cards">
+            {% include "Book/resource_cards.html" %}
+    </div>
+    <div id="all-bookings-calendar"></div>
+{% endblock content %}
+
+{% block JS %}
+    <!-- FullCalendar v6 -->
+    <script>
+        const USER_BOOKINGS_URL = "{% url 'user-bookings' %}";
+        const ALL_BOOKINGS_URL = "{% url 'all-bookings' %}";
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.17/index.global.min.js"></script>
+    <script src="{% static 'Book/JS/home.js' %}"></script>
+
+{% endblock %}
+
+
+

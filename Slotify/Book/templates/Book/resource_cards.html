@@ -1,0 +1,15 @@
+<div class="card-container">
+  {% for resource in Resources %}
+  <a href="{% url 'book_resource' resource.id %}" class="card">
+      <div class="card-image">
+          <img src="{{ resource.image.url }}" alt="{{ resource.title }}">
+      </div>
+      <div class="card-details">
+          <h3>{{ resource.title }}</h3>
+          <p>{{ resource.description }}</p>
+      </div>
+  </a>
+  {% empty %}
+      <p>No results found.</p>
+  {% endfor %}
+</div>

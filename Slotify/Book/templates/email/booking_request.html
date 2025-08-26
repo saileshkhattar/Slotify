@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Booking Approval Needed</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .booking {
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        .booking h3 {
+            margin: 0;
+            font-size: 18px;
+        }
+        .booking p {
+            margin: 5px 0;
+        }
+        .buttons {
+            margin-top: 10px;
+        }
+        .approve-btn, .deny-btn {
+            padding: 10px;
+            margin: 5px;
+            border: none;
+            cursor: pointer;
+        }
+        .approve-btn, .deny-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none; /* Remove underline */
+            font-weight: bold;
+            font-size: 16px;
+            color: white; /* Make sure text is white */
+        }
+        
+        .approve-btn {
+            background-color: #4CAF50; /* lighter green */
+        }
+        
+        .deny-btn {
+            background-color: #f44336; /* lighter red */
+        }
+    </style>
+</head>
+<body>
+    <h2>You have pending booking requests for approval</h2>
+    {% for booking in pending_bookings %}
+    <div class="booking">
+        <h3>Booking for {{ booking.resource.title }}</h3>
+        <p><strong>Requested by:</strong> {{ booking.requester.username }}</p>
+        <p><strong>Start Time:</strong> {{ booking.start_time|date:"D, d M Y H:i" }}</p>
+        <p><strong>End Time:</strong> {{ booking.end_time|date:"D, d M Y H:i" }}</p>
+
+        <p>
+            <a href="http://127.0.0.1:8000/approve_booking/{{ booking.id }}/?token={{ booking.approval_token }}" class="approve-btn">Approve</a>
+            <a href="http://127.0.0.1:8000/deny_booking/{{ booking.id }}/?token={{ booking.approval_token }}" class="deny-btn">Deny</a>
+        </p>
+    </div>
+    {% endfor %}
+</body>
+</html>

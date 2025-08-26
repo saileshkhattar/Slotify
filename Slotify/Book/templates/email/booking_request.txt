@@ -1,0 +1,8 @@
+New booking request from {{ pending_booking.requester.username }}
+
+Resource: {{ pending_booking.resource.title }}
+Start Time: {{ pending_booking.start_time }}
+End Time: {{ pending_booking.end_time }}
+
+Approve: {{ approve_url }}
+Deny: {{ deny_url }}
